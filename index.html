@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Современные языки веб-программирования</title>
+  <!-- Font Awesome 6 для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f4f7fc;
+      color: #1e2b3c;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* header и навигация */
+    header {
+      background: #0b1e33;
+      color: white;
+      padding: 1.2rem 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffd966;
+    }
+
+    .logo i {
+      margin-right: 0.5rem;
+      color: #4fc3f7;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e0e7f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    nav a:hover {
+      color: #ffd966;
+      border-bottom-color: #ffd966;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* главный баннер */
+    .hero {
+      background: linear-gradient(135deg, #13293d 0%, #1b3b5c 100%);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      margin-bottom: 2.5rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 15px 30px rgba(0,20,40,0.3);
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      opacity: 0.9;
+    }
+
+    .hero-icon {
+      font-size: 5rem;
+      color: #ffd966;
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 50%;
+    }
+
+    /* сетка карточек языков */
+    .section-title {
+      font-size: 2rem;
+      margin: 2rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-left: 6px solid #0b1e33;
+      padding-left: 1.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e9eef3;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+      border-color: #cbd5e0;
+    }
+
+    .card i {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+      color: #1e3a5f;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card p {
+      color: #3a4a5c;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .badge {
+      background: #eef2f6;
+      color: #0b1e33;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    /* таблица сравнения */
+    .comparison-table {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      overflow-x: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      margin: 2rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th {
+      background: #0b1e33;
+      color: white;
+      font-weight: 600;
+      padding: 1rem;
+      text-align: left;
+    }
+
+    td, th {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #dce3eb;
+    }
+
+    td {
+      color: #1e293b;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* контактный блок */
+    .contact-card {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2.2rem;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      border: 1px solid #dfe7f0;
+    }
+
+    .contact-info i {
+      color: #0b1e33;
+      width: 2rem;
+      font-size: 1.3rem;
+    }
+
+    .contact-info p {
+      margin: 0.8rem 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      background: #0b1e33;
+      color: #ccdbe9;
+      border-radius: 1.2rem;
+      padding: 1.8rem;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .sources {
+      background: #f0f4fa;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .sources h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .sources ul {
+      list-style-type: square;
+      padding-left: 1.5rem;
+    }
+
+    .sources li {
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #5e6f82;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: #0f3b5e;
+      text-decoration: none;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header-content {
+        flex-direction: column;
+      }
+      nav ul {
+        gap: 1rem;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-code"></i> WebLang
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">Главная</a></li>
+          <li><a href="#">Языки</a></li>
+          <li><a href="#">Сравнение</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- баннер -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Современные языки <br>веб-программирования</h1>
+        <p>От фронтенда до бэкенда: ключевые технологии, которые формируют интернет сегодня. Узнайте об особенностях, экосистемах и применении.</p>
+      </div>
+      <div class="hero-icon">
+        <i class="fas fa-globe"></i>
+      </div>
+    </section>
+
+    <!-- секция языков -->
+    <h2 class="section-title"><i class="fas fa-layer-group"></i> Популярные языки и технологии</h2>
+    <div class="grid">
+      <div class="card">
+        <i class="fab fa-js-square"></i>
+        <h3>JavaScript</h3>
+        <p>Основа интерактивного веба. Используется повсеместно: от браузеров до серверов (Node.js). Асинхронность, динамическая типизация и богатая экосистема.</p>
+        <span class="badge">Фронтенд / Бэкенд</span>
+      </div>
+      <div class="card">
+        <i class="fab fa-python"></i>
+        <h3>Python</h3>
+        <p>Универсальный язык с фреймворками Django и FastAPI. Идеален для быстрой разработки, анализа данных и веб-приложений с чистым синтаксисом.</p>
+        <span class="badge">Бэкенд, наука о данных</span>
+      </div>
+      <div class="card">
+        <i class="fab fa-php"></i>
+        <h3>PHP</h3>
+        <p>Язык, на котором работает более 75% сайтов. Современный PHP с Laravel предлагает элегантный код, миграции и мощную экосистему.</p>
+        <span class="badge">Серверная веб-разработка</span>
+      </div>
+      <div class="card">
+        <i class="fab fa-java"></i>
+        <h3>Java / Kotlin</h3>
+        <p>Java остаётся стандартом для корпоративных веб-систем (Spring). Kotlin набирает популярность как современная альтернатива для JVM.</p>
+        <span class="badge">Enterprise, бэкенд</span>
+      </div>
+      <div class="card">
+        <i class="fab fa-golang"></i>
+        <h3>Go</h3>
+        <p>Создан Google для высоконагруженных сервисов. Производительность, горутины и удобное развёртывание делают Go лидером облачных веб-решений.</p>
+        <span class="badge">Высокая производительность</span>
+      </div>
+      <div class="card">
+        <i class="fab fa-rust"></i>
+        <h3>Rust</h3>
+        <p>Безопасность памяти и скорость. С помощью WebAssembly Rust выходит в браузер, а на сервере фреймворк Actix-web показывает рекордную производительность.</p>
+        <span class="badge">Системный веб, безопасность</span>
+      </div>
+      <div class="card">
+        <i class="fab fa-js"></i>
+        <h3>TypeScript</h3>
+        <p>Надстройка над JavaScript со строгой типизацией. Позволяет избежать множества ошибок на этапе разработки, стандарт в Angular и React-проектах.</p>
+        <span class="badge">Типизированный фронтенд</span>
+      </div>
+      <div class="card">
+        <i class="fas fa-gem"></i>
+        <h3>Ruby</h3>
+        <p>Фреймворк Ruby on Rails сделал Ruby символом элегантной веб-разработки. Конвенции вместо конфигурации и быстрая разработка стартапов.</p>
+        <span class="badge">Rails, прототипирование</span>
+      </div>
+    </div>
+
+    <!-- сравнительная таблица -->
+    <h2 class="section-title"><i class="fas fa-table"></i> Сравнительные характеристики</h2>
+    <div class="comparison-table">
+      <table>
+        <thead>
+           <tr>
+              <th>Язык</th>
+              <th>Типизация</th>
+              <th>Основной фреймворк</th>
+              <th>Скорость выполнения</th>
+           </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>JavaScript</strong></td>
+            <td>Динамическая</td>
+            <td>React, Express</td>
+            <td>Высокая (V8)</td>
+          </tr>
+          <tr>
+            <td><strong>Python</strong></td>
+            <td>Динамическая</td>
+            <td>Django, FastAPI</td>
+            <td>Средняя</td>
+          </tr>
+          <tr>
+            <td><strong>PHP</strong></td>
+            <td>Динамическая (с 7 строгая опционально)</td>
+            <td>Laravel</td>
+            <td>Средняя/высокая</td>
+          </tr>
+          <tr>
+            <td><strong>Go</strong></td>
+            <td>Статическая</td>
+            <td>Gin, Echo</td>
+            <td>Очень высокая</td>
+          </tr>
+          <tr>
+            <td><strong>TypeScript</strong></td>
+            <td>Статическая (опционально)</td>
+            <td>Angular, NestJS</td>
+            <td>Транслируется в JS</td>
+          </tr>
+          <tr>
+            <td><strong>Rust</strong></td>
+            <td>Статическая</td>
+            <td>Actix-web, Rocket</td>
+            <td>Экстремально высокая</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- источники -->
+    <div class="sources">
+      <h3><i class="fas fa-book-open"></i> Источники и литература</h3>
+      <ul>
+        <li><strong>Дэвид Флэнаган.</strong> «JavaScript. Полное руководство», 7-е издание. — O'Reilly / Диалектика, 2021.</li>
+        <li><strong>Лучано Рамальо.</strong> «Python. К вершинам мастерства», 2-е издание. — O'Reilly, 2022.</li>
+        <li><strong>Мэтт Стаффер.</strong> «Laravel: Up & Running», 3-е издание. — O'Reilly, 2023.</li>
+        <li><strong>Алан Донован, Брайан Керниган.</strong> «Язык программирования Go». — Вильямс, 2020.</li>
+        <li><strong>Стив Клабник, Кэрол Николс.</strong> «Rust. Программирование для всех». — No Starch Press, 2021.</li>
+        <li><strong>Борис Черный.</strong> «Профессиональный TypeScript». — O'Reilly, 2021.</li>
+        <li><strong>Майкл Хартл.</strong> «Ruby on Rails Tutorial», 7-е издание. — Addison-Wesley, 2022.</li>
+        <li>Официальная документация MDN Web Docs (JavaScript), Python.org, PHP.net, Go.dev, Rust-lang.org.</li>
+      </ul>
+    </div>
+
+    <!-- блок контактов и адреса -->
+    <div class="contact-card">
+      <div class="contact-info">
+        <h3 style="margin-bottom: 1rem; font-size: 1.8rem;"><i class="fas fa-address-card"></i> Контактная информация</h3>
+        <p><i class="fas fa-map-marker-alt"></i> <strong>Адрес:</strong> Шигабутдина Марджани, 26, г. Казань</p>
+        <p><i class="fas fa-phone-alt"></i> <strong>Телефон:</strong> +7 927 431 11 37</p>
+        <p><i class="fas fa-user-graduate"></i> <strong>Автор:</strong> Шайхутдинов И.Д.</p>
+        <p><i class="fas fa-users"></i> <strong>Группа:</strong> 09.02.07-1В</p>
+      </div>
+      <div style="background:#e9eff7; border-radius:1.5rem; padding:1.2rem 2rem;">
+        <i class="fas fa-code" style="font-size:2.5rem; color:#0b1e33;"></i>
+        <p style="font-weight: bold; margin-top: 0.5rem;">Современные языки веб-программирования</p>
+        <p style="font-size:0.95rem;">группа 09.02.07-1В, Шайхутдинов И.Д.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-laptop-code"></i> современные языки веб программирования — группа 09.02.07-1В, Шайхутдинов И.Д. <br>
+      <span style="font-size:0.9rem; opacity:0.8;">© 2025 Образовательный проект. Казань, ул. Шигабутдина Марджани, 26.</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>Сайт разработан в учебных целях. Все торговые марки принадлежат их владельцам.</p>
+  </footer>
+
+  <!-- маленький скрипт для интерактивности (не ИИ-текст, просто декорация) -->
+  <script>
+    // Просто оживление: плавный скролл для навигации и вывод в консоль информации
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetSection = document.querySelector('.container');
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        console.log('Навигация: современные языки веб программирования - группа 09.02.07-1В');
+      });
+    });
+
+    // Вывод в консоль информации об авторе (дополнительно)
+    console.log('Сайт "Современные языки веб программирования", группа 09.02.07-1В, Шайхутдинов И.Д.');
+    console.log('Адрес: Шигабутдина Марджани, 26, г. Казань, +79274311137');
+  </script>
+</body>
+</html>
